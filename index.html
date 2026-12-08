@@ -18,19 +18,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
-<!-- ============================================================
-  ★ 書き換えるのはここだけ ★
-  申込ボタンのリンク先です。URLを "" の中に貼り付けて保存するだけ。
-  空のままだと、ボタンに「※準備中」と出て押せません（間違い防止）。
-    perform … 演奏参加の申込（Stripeの決済リンク）
-    listen  … 聴講の申込（Stripeの決済リンク）
-============================================================ -->
-<script>
-  const LINKS = {
-    perform: "",
-    listen:  "",
-  };
-</script>
 </head>
 
 <body>
@@ -90,8 +77,8 @@
       <p class="hero__venue">荒本人権文化センター <b>大ホール</b></p>
 
       <div class="hero__cta">
-        <a class="btn btn--gold" href="#entry" data-link="perform">演奏で参加<small>1,000円</small></a>
-        <a class="btn btn--line" href="#entry" data-link="listen">聴いて学ぶ<small>500円</small></a>
+        <a class="btn btn--gold" href="#apply" data-pick="perform">演奏で参加<small>1,000円</small></a>
+        <a class="btn btn--line" href="#apply" data-pick="listen">聴いて学ぶ<small>500円</small></a>
       </div>
       <p class="hero__count" id="countdown" aria-live="polite"></p>
     </div>
@@ -133,7 +120,7 @@
       <div class="songs reveal">
         <p class="songs__head">当日取り組む曲　<small>全員初見。失敗したって大丈夫！</small></p>
         <ol class="songs__list">
-          <li><span class="songs__no">01</span><b>Pasific Spirit</b><span>Robert Buckley 作曲・日本初演／指揮 段野 王海</span></li>
+          <li><span class="songs__no">01</span><b>Pacific Spirit</b><span>Robert Buckley 作曲・日本初演／指揮 段野 王海</span></li>
           <li><span class="songs__no">02</span><b>ジャパニーズグラフィティ XII</b><span>銀河鉄道999〜宇宙戦艦ヤマト／指揮 松村 奏汰</span></li>
           <li><span class="songs__no">03</span><b>ペールギュント 第一組曲</b><span>前田 卓哉先生による指揮指導</span></li>
         </ol>
@@ -188,8 +175,8 @@
         </div>
         <div class="plan__body">
           <p class="plan__text">楽器を持って、合奏に加わる。先生の指導を、音の中で直接体験できます。</p>
-          <a class="btn btn--dark" href="#entry" data-link="perform">決済して申し込む</a>
-          <p class="plan__note">お支払い（クレジットカード等）が完了すると、お申し込み完了です。</p>
+          <a class="btn btn--dark" href="#apply" data-pick="perform">この内容で申し込む</a>
+          <p class="plan__note">お支払いは、クレジットカードか当日現金からお選びください。</p>
         </div>
         <div class="plan__stub"><span>ADMIT ONE ・ PLAYER</span></div>
       </article>
@@ -201,12 +188,51 @@
         </div>
         <div class="plan__body">
           <p class="plan__text">客席から、音楽がつくられていく過程を見て、聴いて、学ぶ。</p>
-          <a class="btn btn--gold" href="#entry" data-link="listen">決済して申し込む</a>
-          <p class="plan__note">お支払い（クレジットカード等）が完了すると、お申し込み完了です。</p>
+          <a class="btn btn--gold" href="#apply" data-pick="listen">この内容で申し込む</a>
+          <p class="plan__note">お支払いは、クレジットカードか当日現金からお選びください。</p>
         </div>
         <div class="plan__stub"><span>ADMIT ONE ・ LISTENER</span></div>
       </article>
     </div>
+
+
+    <form class="apply reveal" id="apply" action="https://formsubmit.co/higashiosaka.winds@gmail.com" method="POST">
+      <h3 class="apply__title">お申し込み・お問い合わせ</h3>
+      <p class="apply__lead">送信後、2〜3日以内にメールでご連絡します。クレジットカードをお選びの方には、お支払いのリンクをお送りします。</p>
+
+      <input type="hidden" name="_subject" value="【公開ワークショップ】お申し込み・お問い合わせ">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_autoresponse" value="公開ワークショップへのお申し込み・お問い合わせありがとうございます。内容を確認のうえ、2〜3日以内に東大阪吹奏楽団よりご連絡します。クレジットカードでのお支払いをご希望の方には、お支払いのリンクをお送りします。">
+      <input type="text" name="_honey" class="apply__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="field"><span class="field__k">お名前<em>必須</em></span><input type="text" name="お名前" required autocomplete="name"></label>
+      <label class="field"><span class="field__k">メールアドレス<em>必須</em></span><input type="email" name="email" required autocomplete="email"></label>
+
+      <fieldset class="field">
+        <legend class="field__k">参加のしかた<em>必須</em></legend>
+        <div class="choices">
+          <label><input type="radio" name="参加のしかた" value="演奏参加（1,000円）" required><span>演奏で参加<small>1,000円</small></span></label>
+          <label><input type="radio" name="参加のしかた" value="聴講（500円）"><span>聴いて学ぶ<small>500円</small></span></label>
+          <label><input type="radio" name="参加のしかた" value="お問い合わせのみ"><span>質問だけ</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field"><span class="field__k">演奏される楽器<small>（演奏参加の方）</small></span><input type="text" name="演奏楽器" placeholder="例：クラリネット"></label>
+
+      <fieldset class="field">
+        <legend class="field__k">お支払い方法<em>必須</em></legend>
+        <div class="choices">
+          <label><input type="radio" name="お支払い方法" value="クレジットカード（リンクを送る）" required><span>クレジットカード</span></label>
+          <label><input type="radio" name="お支払い方法" value="当日現金"><span>当日現金</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field"><span class="field__k">ご質問・ご連絡<small>（任意）</small></span><textarea name="メッセージ" rows="4"></textarea></label>
+
+      <button class="btn btn--gold apply__send" type="submit">送信する</button>
+      <p class="apply__msg" role="status" aria-live="polite"></p>
+    </form>
 
     <p class="entry__legal reveal">お支払い・キャンセルについては<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</p>
   </div>

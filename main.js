@@ -1,22 +1,42 @@
 /* ============================================================
-   動きまわりのスクリプト（申込リンクは index.html の LINKS を使う）
+   動きまわりのスクリプト
    触らなくてOKです。
 ============================================================ */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1) 申込ボタンにリンクを反映 */
-  document.querySelectorAll("[data-link]").forEach(function (a) {
-    var url = LINKS[a.dataset.link];
-    if (url) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
-    } else {
-      a.classList.add("is-pending");          // 「※準備中」と表示して押せなくする
-      a.setAttribute("aria-disabled", "true");
-      a.removeAttribute("href");
-    }
+  /* 1) 申込フォーム：ボタンから来たら「参加のしかた」を選んでおく／送信（メールに届く） */
+  document.querySelectorAll("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var v = a.dataset.pick === "perform" ? "演奏参加（1,000円）" : "聴講（500円）";
+      var r = document.querySelector('#apply input[name="参加のしかた"][value="' + v + '"]');
+      if (r) r.checked = true;
+    });
   });
+  (function () {
+    var form = document.getElementById("apply");
+    if (!form || !window.fetch) return;            // JSが使えない時は、そのまま普通に送信される
+    var msg = form.querySelector(".apply__msg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = form.querySelector(".apply__send");
+      btn.disabled = true; msg.className = "apply__msg"; msg.textContent = "送信中です…";
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
+      }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function () {
+          msg.className = "apply__msg is-ok";
+          msg.textContent = "送信しました。確認メールをお送りしますので、しばらくお待ちください。";
+          form.reset();
+        })
+        .catch(function () {
+          msg.className = "apply__msg is-ng";
+          msg.textContent = "送信できませんでした。お手数ですが、higashiosaka.winds@gmail.com まで直接メールをお願いします。";
+        })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
 
   /* 2) 開催までのカウントダウン（日本時間） */
   (function () {

@@ -327,7 +327,10 @@ a { color: inherit; }
   .bigrow { flex-direction: column; align-items: flex-start; gap: .2rem; padding: 1.1rem 0; }
   .bigrow:nth-child(even) { flex-direction: column; align-items: flex-end; }
   .bigrow__v { font-size: clamp(1.7rem, 8.4vw, 2.6rem); }
-  .bigrow__v small { display: block; margin: .3rem 0 0; font-size: .42em; }
+  .bigrow__v { max-width: 100%; }
+  .bigrow__v small { display: block; margin: .3rem 0 0; font-size: .42em; white-space: normal; }
+  .bigrow:nth-child(3) .bigrow__v { font-size: clamp(1.4rem, 6.6vw, 2.2rem); }
+  .bigrow:nth-child(3) .bigrow__v .en { display: inline-block; white-space: nowrap; }
 }
 
 @media (max-width: 380px) {
@@ -350,3 +353,13 @@ a { color: inherit; }
 .doc .info__list dd { margin: 0; }
 .doc .todo { background: rgba(217,174,95,.18); color: var(--gold-hi); padding: 0 .3em; border-radius: 3px; }
 .doc__back { display: inline-block; margin-bottom: 2rem; color: var(--gold-hi); }
+
+/* ---------- 当日の曲目 ---------- */
+.songs { margin-top: 3rem; padding: 1.6rem 1.4rem; border: 1px solid rgba(217,174,95,.35); }
+.songs__head { margin: 0 0 1rem; font-family: var(--f-head); font-weight: 800; font-size: 1.15rem; color: var(--gold-hi); }
+.songs__head small { font-size: .8rem; font-weight: 500; color: var(--cream); opacity: .8; }
+.songs__list { list-style: none; margin: 0; padding: 0; }
+.songs__list li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .1rem .6rem; padding: .8rem 0; border-top: 1px solid rgba(244,236,218,.15); }
+.songs__no { grid-row: span 2; font-family: var(--f-en); font-size: 1.5rem; color: var(--gold); }
+.songs__list b { font-family: var(--f-head); font-size: 1.15rem; font-weight: 800; }
+.songs__list span:last-child { font-size: .85rem; opacity: .75; }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東大阪吹奏楽団の公開ワークショップ 2027.1.16｜講師 前田卓哉先生</title>
-<meta name="description" content="東大阪吹奏楽団の公開ワークショップ。音楽をつくる過程を、ともに学ぶ一日。2027年1月16日(土) 13:30〜16:30、東大阪市文化創造館 D1。講師はカナダ西海岸で活動する指揮者・前田卓哉先生。演奏参加2,000円／聴講無料。">
+<meta name="description" content="東大阪吹奏楽団の公開ワークショップ。音楽をつくる過程を、ともに学ぶ一日。2027年1月16日(土) 13:30〜16:30、荒本人権文化センター 大ホール。講師はカナダ西海岸で活動する指揮者・前田卓哉先生。演奏参加1,000円／聴講500円。">
 
 <!-- SNSで共有したときの表示。公開URLが決まったら og:image を「https://〜/assets/flyer.png」の形に書き換える -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="東大阪吹奏楽団の公開ワークショップ 2027.1.16">
-<meta property="og:description" content="音楽をつくる過程を、ともに学ぶ一日。講師：前田卓哉先生。演奏参加2,000円／聴講無料。">
+<meta property="og:description" content="音楽をつくる過程を、ともに学ぶ一日。講師：前田卓哉先生。演奏参加1,000円／聴講500円。">
 <meta property="og:image" content="assets/flyer.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -23,7 +23,7 @@
   申込ボタンのリンク先です。URLを "" の中に貼り付けて保存するだけ。
   空のままだと、ボタンに「※準備中」と出て押せません（間違い防止）。
     perform … 演奏参加の申込（Stripeの決済リンク）
-    listen  … 聴講の申込（Googleフォームなど）
+    listen  … 聴講の申込（Stripeの決済リンク）
 ============================================================ -->
 <script>
   const LINKS = {
@@ -63,7 +63,7 @@
       <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
       <g class="badge__ring">
         <circle cx="100" cy="100" r="99" fill="#d9ae5f"/>
-        <text><textPath href="#circ" textLength="470" lengthAdjust="spacing">演奏参加 2,000円 ◆ 聴講 無料 ◆ 演奏参加 2,000円 ◆ 聴講 無料 ◆</textPath></text>
+        <text><textPath href="#circ" textLength="470" lengthAdjust="spacing">演奏参加 1,000円 ◆ 聴講 500円 ◆ 演奏参加 1,000円 ◆ 聴講 500円 ◆</textPath></text>
       </g>
     </svg>
     <span class="badge__c">申込</span>
@@ -87,11 +87,11 @@
         <p class="hero__md">1.16<small>SAT</small></p>
       </div>
       <p class="hero__time">13:30–16:30 <span>開場 13:00</span></p>
-      <p class="hero__venue">東大阪市文化創造館 <b>D1</b></p>
+      <p class="hero__venue">荒本人権文化センター <b>大ホール</b></p>
 
       <div class="hero__cta">
-        <a class="btn btn--gold" href="#entry" data-link="perform">演奏で参加<small>2,000円</small></a>
-        <a class="btn btn--line" href="#entry" data-link="listen">聴いて学ぶ<small>無料</small></a>
+        <a class="btn btn--gold" href="#entry" data-link="perform">演奏で参加<small>1,000円</small></a>
+        <a class="btn btn--line" href="#entry" data-link="listen">聴いて学ぶ<small>500円</small></a>
       </div>
       <p class="hero__count" id="countdown" aria-live="polite"></p>
     </div>
@@ -101,7 +101,7 @@
 <!-- ========== 流れる帯 ========== -->
 <div class="ticker-wrap" aria-hidden="true">
   <div class="band band--b"><div class="ticker ticker--rev"><span>PLAY ◆ LISTEN ◆ LEARN ◆ 音楽をつくる過程を、ともに学ぶ ◆&nbsp;</span></div></div>
-  <div class="band band--a"><div class="ticker"><span>OPEN WORKSHOP ◆ 2027.1.16 SAT ◆ 東大阪市文化創造館 D1 ◆ 演奏参加 2,000円 ◆ 聴講 無料 ◆&nbsp;</span></div></div>
+  <div class="band band--a"><div class="ticker"><span>OPEN WORKSHOP ◆ 2027.1.16 SAT ◆ 荒本人権文化センター 大ホール ◆ 演奏参加 1,000円 ◆ 聴講 500円 ◆&nbsp;</span></div></div>
 </div>
 
 <!-- ========== 当日の取り組み（縦書き見出しが左に固定される） ========== -->
@@ -130,6 +130,14 @@
           <p>質疑応答・振り返り。</p>
         </li>
       </ol>
+      <div class="songs reveal">
+        <p class="songs__head">当日取り組む曲　<small>全員初見。失敗したって大丈夫！</small></p>
+        <ol class="songs__list">
+          <li><span class="songs__no">01</span><b>Pasific Spirit</b><span>Robert Buckley 作曲・日本初演／指揮 段野 王海</span></li>
+          <li><span class="songs__no">02</span><b>ジャパニーズグラフィティ XII</b><span>銀河鉄道999〜宇宙戦艦ヤマト／指揮 松村 奏汰</span></li>
+          <li><span class="songs__no">03</span><b>ペールギュント 第一組曲</b><span>前田 卓哉先生による指揮指導</span></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -176,7 +184,7 @@
       <article class="plan plan--perform reveal">
         <div class="plan__main">
           <p class="plan__tag">演奏参加</p>
-          <p class="plan__price">2,000<small>円</small></p>
+          <p class="plan__price">1,000<small>円</small></p>
         </div>
         <div class="plan__body">
           <p class="plan__text">楽器を持って、合奏に加わる。先生の指導を、音の中で直接体験できます。</p>
@@ -189,12 +197,12 @@
       <article class="plan plan--listen reveal">
         <div class="plan__main">
           <p class="plan__tag">聴講</p>
-          <p class="plan__price">無料</p>
+          <p class="plan__price">500<small>円</small></p>
         </div>
         <div class="plan__body">
           <p class="plan__text">客席から、音楽がつくられていく過程を見て、聴いて、学ぶ。</p>
-          <a class="btn btn--gold" href="#entry" data-link="listen">フォームで申し込む</a>
-          <p class="plan__note">フォームに入力して送信すると、お申し込み完了です。</p>
+          <a class="btn btn--gold" href="#entry" data-link="listen">決済して申し込む</a>
+          <p class="plan__note">お支払い（クレジットカード等）が完了すると、お申し込み完了です。</p>
         </div>
         <div class="plan__stub"><span>ADMIT ONE ・ LISTENER</span></div>
       </article>
@@ -212,8 +220,8 @@
     <ul class="bigrows">
       <li class="bigrow reveal"><span class="bigrow__k">日　時</span><span class="bigrow__v"><span class="en">2027.1.16</span><small>SAT</small></span></li>
       <li class="bigrow reveal"><span class="bigrow__k">時　間</span><span class="bigrow__v"><span class="en">13:30–16:30</span><small>開場 13:00</small></span></li>
-      <li class="bigrow reveal"><span class="bigrow__k">会　場</span><span class="bigrow__v">東大阪市文化創造館 <span class="en">D1</span><small><a class="link" href="https://www.google.com/maps/search/?api=1&query=東大阪市文化創造館" target="_blank" rel="noopener">地図を開く ↗</a></small></span></li>
-      <li class="bigrow reveal"><span class="bigrow__k">参加費</span><span class="bigrow__v"><span class="s">演奏参加</span><b class="k en">2,000</b><span class="s">円</span><small>聴講は無料</small></span></li>
+      <li class="bigrow reveal"><span class="bigrow__k">会　場</span><span class="bigrow__v">荒本人権文化センター <span class="en">大ホール</span><small>荒本駅2番出口から南へ約500m・徒歩約10分／駐車場無料　<a class="link" href="https://www.google.com/maps/search/?api=1&query=荒本人権文化センター" target="_blank" rel="noopener">地図を開く ↗</a></small></span></li>
+      <li class="bigrow reveal"><span class="bigrow__k">参加費</span><span class="bigrow__v"><span class="s">演奏参加</span><b class="k en">1,000</b><span class="s">円</span><small>聴講は500円</small></span></li>
       <li class="bigrow reveal"><span class="bigrow__k">主　催</span><span class="bigrow__v">東大阪吹奏楽団<small>ひがすい</small></span></li>
     </ul>
   </div>
